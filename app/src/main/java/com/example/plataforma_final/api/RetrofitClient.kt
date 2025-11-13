@@ -4,7 +4,8 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 object RetrofitClient {
-    private const val BASE_URL = "val url = URL(\"http://10.0.2.2/plataforma_final/login.php\")\n" // Cambiá esto por tu ruta real
+    // 🔹 Usamos el enlace de plataforma_final
+    private const val BASE_URL = "http://192.168.1.175/TUTORIAKOTLIN/usuarios/"
 
     val instance: ApiService by lazy {
         Retrofit.Builder()

@@ -1,4 +1,3 @@
-
 package com.example.plataforma_final
 
 import android.content.Intent
@@ -17,6 +16,7 @@ import androidx.navigation.ui.setupWithNavController
 import com.example.plataforma_final.databinding.ActivityHome2Binding
 import com.google.android.material.navigation.NavigationView
 import com.google.android.material.snackbar.Snackbar
+import com.example.plataforma_final.ui.EstadisticasActivity
 
 class home2 : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener {
 
@@ -44,7 +44,7 @@ class home2 : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListen
 
         appBarConfiguration = AppBarConfiguration(
             setOf(
-                R.id.nav_home, R.id.nav_gallery, R.id.nav_slideshow
+                R.id.nav_home, R.id.nav_estadisticas, R.id.nav_slideshow
             ), drawerLayout
         )
         setupActionBarWithNavController(navController, appBarConfiguration)
@@ -83,8 +83,10 @@ class home2 : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListen
             R.id.nav_home -> {
                 Toast.makeText(this, "Inicio", Toast.LENGTH_SHORT).show()
             }
-            R.id.nav_gallery -> {
-                Toast.makeText(this, "Galería", Toast.LENGTH_SHORT).show()
+            R.id.nav_estadisticas -> {
+                // 🚀 Abrir la Activity de Estadísticas
+                val intent = Intent(this, EstadisticasActivity::class.java)
+                startActivity(intent)
             }
             R.id.nav_slideshow -> {
                 Toast.makeText(this, "Slideshow", Toast.LENGTH_SHORT).show()

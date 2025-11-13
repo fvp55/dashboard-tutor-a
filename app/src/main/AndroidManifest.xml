@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     package="com.example.plataforma_final">
 
     <!-- 🔐 Permiso para acceder a Internet -->
@@ -7,21 +8,17 @@
 
     <application
         android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Plataforma_final"
+        tools:targetApi="31"
         android:usesCleartextTraffic="true">
 
-        <!-- 🟣 Pantalla principal (Navigation Drawer) -->
-        <activity
-            android:name=".home2"
-            android:exported="true"
-            android:label="@string/title_activity_home2"
-            android:theme="@style/Theme.Plataforma_final.NoActionBar" />
-
-        <!-- 🟢 Pantalla de inicio de sesión (se abre al lanzar la app) -->
+        <!-- 🟢 Pantalla de inicio de sesión (launcher) -->
         <activity
             android:name=".LoginActivity"
             android:exported="true">
@@ -30,6 +27,21 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-    </application>
 
+        <!-- 🟣 Pantalla principal (Navigation Drawer) -->
+        <activity
+            android:name=".home2"
+            android:exported="true"
+            android:label="@string/title_activity_home2"
+            android:theme="@style/Theme.Plataforma_final.NoActionBar" />
+
+        <!-- 📊 Pantalla de estadísticas -->
+        <activity
+            android:name=".ui.EstadisticasActivity"
+            android:exported="true" />
+
+        <!-- MainActivity si la necesitás -->
+        <activity android:name=".MainActivity" />
+
+    </application>
 </manifest>

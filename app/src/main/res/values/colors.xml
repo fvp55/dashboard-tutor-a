@@ -2,4 +2,8 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="fondo_claro">#F8F8FF</color>
+    <color name="violeta_oscuro">#6A0DAD</color>
+    <color name="violeta_claro">#CBA6F7</color>
+    <color name="violeta_suave">#A78BFA</color>
 </resources>

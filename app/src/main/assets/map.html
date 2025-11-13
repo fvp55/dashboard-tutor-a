@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <title>Mapa de Usuarios</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <style>
+        html, body { height: 100%; margin: 0; padding: 0; }
+        #map { height: 100%; width: 100%; }
+    </style>
+</head>
+<body>
+<div id="map"></div>
+
+<script>
+    // Inicializar mapa centrado en Argentina
+    var map = L.map('map').setView([-34.6, -58.38], 5);
+
+    // Tiles de OpenStreetMap (libres, sin API key)
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    // Función que Android invoca con el JSON
+    function loadUsuarios(json) {
+      console.log("Entró a loadUsuarios con:", json);
+
+      try {
+        var usuarios = JSON.parse(json);
+        console.log("Usuarios parseados:", usuarios);
+
+        usuarios.forEach(function(u, idx) {
+          console.log("Procesando usuario #" + idx, u);
+
+          if (u.lat && u.lon) {
+            var color = (u.rol && u.rol.toLowerCase() === "tutor") ? "purple" : "blue";
+
+            L.circleMarker([parseFloat(u.lat), parseFloat(u.lon)], {
+              radius: 6,
+              color: color,
+              fillColor: color,
+              fillOpacity: 0.8
+            })
+            .addTo(map)
+            .bindPopup("<b>" + u.nombre + "</b><br/>Rol: " + u.rol);
+
+            console.log("✔ Pintado:", u.nombre, "en", u.lat, u.lon);
+          } else {
+            console.log("✘ Coordenadas inválidas para:", u);
+          }
+        });
+
+        // Ajustar vista automáticamente a todos los puntos
+        if (usuarios.length > 0) {
+          var bounds = L.latLngBounds(
+            usuarios.map(u => [parseFloat(u.lat), parseFloat(u.lon)])
+          );
+          map.fitBounds(bounds);
+          console.log("Mapa ajustado a bounds:", bounds);
+        } else {
+          console.log("No hay usuarios para pintar.");
+        }
+      } catch (e) {
+        console.error("Error parseando JSON:", e, json);
+      }
+    }
+
+    // Bloque de prueba: descomenta para verificar en navegador
+    /*
+    loadUsuarios('[{"nombre":"Juan","rol":"tutor","lat":-34.6,"lon":-58.38},{"nombre":"Ana","rol":"alumno","lat":-31.4,"lon":-64.2}]');
+    */
+</script>
+</body>
+</html>
