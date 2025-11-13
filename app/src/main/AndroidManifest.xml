@@ -40,8 +40,10 @@
             android:name=".ui.EstadisticasActivity"
             android:exported="true" />
 
-        <!-- MainActivity si la necesitás -->
-        <activity android:name=".MainActivity" />
+        <!-- 🎯 MainActivity en ui.compose -->
+        <activity
+            android:name=".ui.compose.MainActivity"
+            android:exported="true" />
 
     </application>
 </manifest>

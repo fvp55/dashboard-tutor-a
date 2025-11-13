@@ -17,6 +17,7 @@ import com.example.plataforma_final.databinding.ActivityHome2Binding
 import com.google.android.material.navigation.NavigationView
 import com.google.android.material.snackbar.Snackbar
 import com.example.plataforma_final.ui.EstadisticasActivity
+import com.example.plataforma_final.ui.compose.MainActivity
 
 class home2 : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener {
 
@@ -81,7 +82,9 @@ class home2 : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListen
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.nav_home -> {
-                Toast.makeText(this, "Inicio", Toast.LENGTH_SHORT).show()
+                // 🚀 Abrir MainActivity
+                val intent = Intent(this, MainActivity::class.java)
+                startActivity(intent)
             }
             R.id.nav_estadisticas -> {
                 // 🚀 Abrir la Activity de Estadísticas
@@ -89,7 +92,9 @@ class home2 : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListen
                 startActivity(intent)
             }
             R.id.nav_slideshow -> {
-                Toast.makeText(this, "Slideshow", Toast.LENGTH_SHORT).show()
+                // 🚀 También abrir MainActivity (reutilizando slideshow)
+                val intent = Intent(this, MainActivity::class.java)
+                startActivity(intent)
             }
             R.id.nav_logout -> {
                 // 🧹 Limpiar sesión

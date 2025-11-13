@@ -8,7 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.plataforma_final.api.RetrofitClient
 import com.example.plataforma_final.api.RetrofitGeoref
-import com.example.plataforma_final.model.UsuariosResponse   // 🔹 clase correcta del paquete api
+import com.example.plataforma_final.model.UsuariosResponse   // ✅ correcto   // 🔹 clase correcta del paquete api
 import com.example.plataforma_final.model.Usuario         // 🔹 tu entidad de usuario
 import com.example.plataforma_final.api.Localidad         // 🔹 clase Localidad definida en api
 import com.github.mikephil.charting.charts.BarChart
